@@ -54,13 +54,15 @@ def _create_chat_model() -> ChatOpenAI:
     Inputs: OPENAI_API_KEY and optional OPENAI_MODEL environment variables.
     Outputs: A deterministic ChatOpenAI instance for structured parsing or memo writing.
     """
-    if not os.getenv("OPENAI_API_KEY"):
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key or api_key.casefold().startswith(("replace-", "your-")):
         raise ValueError(
-            "Set OPENAI_API_KEY in your .env file before running the agent."
+            "OPENAI_API_KEY is missing or still has a placeholder value. "
+            "Set a valid OpenAI API key in the project .env file."
         )
 
     model_name = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-    return ChatOpenAI(model=model_name, temperature=0)
+    return ChatOpenAI(model=model_name, temperature=0, api_key=api_key)
 
 
 def fetch_live_alert(state: AgentState) -> dict[str, str]:

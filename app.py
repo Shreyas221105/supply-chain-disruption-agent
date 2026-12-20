@@ -9,6 +9,7 @@ import plotly.express as px
 import streamlit as st
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
+from openai import AuthenticationError as OpenAIAuthenticationError
 
 from src.graph import build_graph
 from src.state import ImpactSummary, ReroutingOption
@@ -52,6 +53,19 @@ def get_thread_snapshot(
     snapshot = graph.get_state({"configurable": {"thread_id": thread_id}})
     has_pending_interrupt = any(task.interrupts for task in snapshot.tasks)
     return dict(snapshot.values), has_pending_interrupt
+
+
+def show_openai_authentication_error() -> None:
+    """Explain how to fix an OpenAI key rejected by the API.
+
+    Inputs: None; called when OpenAI raises an authentication error.
+    Outputs: A safe Streamlit message that does not display credential details.
+    """
+    st.error(
+        "OpenAI rejected the configured API key. Replace the placeholder or "
+        "expired key in the project .env file with a valid key, then restart "
+        "Streamlit. Do not paste the key into chat."
+    )
 
 
 def render_analysis(workflow_state: dict[str, object]) -> None:
@@ -209,6 +223,8 @@ def main() -> None:
                 state_values, awaiting_approval = get_thread_snapshot(graph, thread_id)
                 st.session_state["workflow_state"] = state_values
                 st.session_state["awaiting_approval"] = awaiting_approval
+            except OpenAIAuthenticationError:
+                show_openai_authentication_error()
             except (FileNotFoundError, ValueError) as error:
                 st.error(f"Could not analyze the alert: {error}")
 
@@ -237,14 +253,20 @@ def main() -> None:
                     "comment": review_comment.strip(),
                 }
                 thread_id = st.session_state["thread_id"]
-                graph.invoke(
-                    Command(resume=approval),
-                    {"configurable": {"thread_id": thread_id}},
-                )
-                state_values, awaiting_approval = get_thread_snapshot(graph, thread_id)
-                st.session_state["workflow_state"] = state_values
-                st.session_state["awaiting_approval"] = awaiting_approval
-                st.rerun()
+                try:
+                    graph.invoke(
+                        Command(resume=approval),
+                        {"configurable": {"thread_id": thread_id}},
+                    )
+                    state_values, awaiting_approval = get_thread_snapshot(
+                        graph,
+                        thread_id,
+                    )
+                    st.session_state["workflow_state"] = state_values
+                    st.session_state["awaiting_approval"] = awaiting_approval
+                    st.rerun()
+                except OpenAIAuthenticationError:
+                    show_openai_authentication_error()
 
     if workflow_state.get("audit_recorded"):
         approval_data = workflow_state.get("approval")
