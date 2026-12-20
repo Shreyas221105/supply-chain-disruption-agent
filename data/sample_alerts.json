@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ALERT-001",
+    "title": "Mundra port congestion",
+    "text": "Fictional training alert: Severe congestion at Mundra port is expected to delay outbound shipments by 7 days."
+  },
+  {
+    "id": "ALERT-002",
+    "title": "Nhava Sheva customs backlog",
+    "text": "Fictional training alert: A customs processing backlog near Nhava Sheva may delay shipments by 4 days; severity is moderate."
+  },
+  {
+    "id": "ALERT-003",
+    "title": "Singapore Strait weather disruption",
+    "text": "Fictional training alert: Severe weather around Singapore is expected to add 5 days to affected vessel schedules."
+  },
+  {
+    "id": "ALERT-004",
+    "title": "Rotterdam terminal labor action",
+    "text": "Fictional training alert: A labor action at Rotterdam terminal is expected to delay inbound containers by 6 days."
+  },
+  {
+    "id": "ALERT-005",
+    "title": "Los Angeles berth closure",
+    "text": "Fictional training alert: A berth closure at Los Angeles port could delay inbound shipments by 9 days; severity is critical."
+  }
+]

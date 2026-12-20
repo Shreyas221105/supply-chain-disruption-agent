@@ -1,0 +1,4 @@
+route_option_id,option_name,mode,cost_multiplier,transit_days
+AIR,Expedited Air Freight,Air,2.8,4
+SEA,Alternate Sea Port,Sea,1.25,18
+BUFFER,Regional Buffer Warehouse,Warehouse transfer,1.45,8

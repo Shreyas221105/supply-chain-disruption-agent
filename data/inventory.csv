@@ -1,0 +1,13 @@
+warehouse_id,warehouse_name,region,sku,on_hand_units,safety_stock_level
+WH-MUM,Mumbai Buffer,India,SOLAR-PANEL,180,70
+WH-MUM,Mumbai Buffer,India,BATTERY-PACK,210,75
+WH-MUM,Mumbai Buffer,India,INVERTER,240,80
+WH-MUM,Mumbai Buffer,India,EV-CHARGER,270,85
+WH-RTM,Rotterdam Hub,Europe,SOLAR-PANEL,225,80
+WH-RTM,Rotterdam Hub,Europe,BATTERY-PACK,255,85
+WH-RTM,Rotterdam Hub,Europe,INVERTER,285,90
+WH-RTM,Rotterdam Hub,Europe,EV-CHARGER,315,95
+WH-LAX,Los Angeles Hub,North America,SOLAR-PANEL,270,90
+WH-LAX,Los Angeles Hub,North America,BATTERY-PACK,300,95
+WH-LAX,Los Angeles Hub,North America,INVERTER,330,100
+WH-LAX,Los Angeles Hub,North America,EV-CHARGER,360,105
